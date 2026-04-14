@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     version="1.1" width="860" height="820" viewBox="-0.5 -0.5 860 820"
+     content="&lt;mxGraphModel&gt;&lt;root&gt;&lt;mxCell id=&quot;0&quot;/&gt;&lt;mxCell id=&quot;1&quot; parent=&quot;0&quot;/&gt;&lt;/root&gt;&lt;/mxGraphModel&gt;">
+  <defs>
+    <style type="text/css">
+      .title { font: bold 18px Inter, Arial, sans-serif; fill: #1a1a2e; }
+      .step-label { font: bold 12px Inter, Arial, sans-serif; fill: #ffffff; }
+      .step-detail { font: 10px Inter, Arial, sans-serif; fill: #1a1a2e; }
+      .note { font: italic 10px Inter, Arial, sans-serif; fill: #666; }
+      .box-label { font: bold 11px Inter, Arial, sans-serif; fill: #1a1a2e; }
+      .box-detail { font: 10px Inter, Arial, sans-serif; fill: #555; }
+      .arrow { stroke: #2563eb; stroke-width: 2; fill: none; marker-end: url(#bluearrow); }
+      .arrow-branch { stroke: #059669; stroke-width: 1.5; fill: none; marker-end: url(#greenarrow); }
+      .arrow-persist { stroke: #d97706; stroke-width: 1.5; fill: none; marker-end: url(#amberarrow); }
+      .arrow-return { stroke: #7c3aed; stroke-width: 1.5; fill: none; stroke-dasharray: 6,3; marker-end: url(#purplearrow); }
+    </style>
+    <marker id="bluearrow" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#2563eb"/>
+    </marker>
+    <marker id="greenarrow" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#059669"/>
+    </marker>
+    <marker id="amberarrow" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#d97706"/>
+    </marker>
+    <marker id="purplearrow" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#7c3aed"/>
+    </marker>
+  </defs>
+
+  <rect x="-0.5" y="-0.5" width="860" height="820" rx="12" fill="#ffffff"/>
+
+  <!-- Title -->
+  <rect x="200" y="6" width="460" height="32" rx="8" fill="#1e293b"/>
+  <text x="430" y="28" text-anchor="middle" style="font: bold 16px Inter, Arial, sans-serif; fill: #ffffff;">AlgoRoyale — Optimization Data Flow</text>
+
+  <!-- Step 1: User Request -->
+  <rect x="300" y="50" width="260" height="50" rx="25" fill="#2563eb" stroke="#1d4ed8" stroke-width="1.5"/>
+  <text x="430" y="72" text-anchor="middle" class="step-label">1. Operator submits optimization</text>
+  <text x="430" y="86" text-anchor="middle" style="font: 10px Inter, Arial, sans-serif; fill: #dbeafe;">Dashboard UI or CLI</text>
+
+  <!-- Arrow 1→2 -->
+  <line x1="430" y1="100" x2="430" y2="125" class="arrow"/>
+
+  <!-- Step 2: Auth + Validation -->
+  <rect x="280" y="125" width="300" height="48" rx="8" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="430" y="147" text-anchor="middle" class="box-label">2. FastAPI optimize.py router</text>
+  <text x="430" y="161" text-anchor="middle" class="box-detail">Firebase auth → env permissions → request validation</text>
+
+  <!-- Arrow 2→3 -->
+  <line x1="430" y1="173" x2="430" y2="198" class="arrow"/>
+
+  <!-- Step 3: History Qualification -->
+  <rect x="250" y="198" width="360" height="48" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="430" y="220" text-anchor="middle" class="box-label">3. History Qualification Gate</text>
+  <text x="430" y="234" text-anchor="middle" class="box-detail">98,280-bar session-aware continuity contract per symbol</text>
+
+  <!-- Branch: Rejected -->
+  <rect x="650" y="198" width="180" height="48" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="1"/>
+  <text x="740" y="220" text-anchor="middle" class="box-label">Rejected symbols</text>
+  <text x="740" y="234" text-anchor="middle" class="box-detail">Structured error + classification</text>
+  <line x1="610" y1="222" x2="650" y2="222" class="arrow-branch" style="stroke: #dc2626; marker-end: none;"/>
+  <polygon points="646,219 654,222 646,225" fill="#dc2626"/>
+
+  <!-- Arrow 3→4 -->
+  <line x1="430" y1="246" x2="430" y2="271" class="arrow"/>
+
+  <!-- Step 4: Data Fetch -->
+  <rect x="230" y="271" width="400" height="60" rx="8" fill="#d1fae5" stroke="#059669" stroke-width="1.5"/>
+  <text x="430" y="293" text-anchor="middle" class="box-label">4. Session-Aware Historical Fetch</text>
+  <text x="430" y="307" text-anchor="middle" class="box-detail">AlpacaHistoricalFeed → Parquet cache (hybrid provenance)</text>
+  <text x="430" y="319" text-anchor="middle" class="box-detail">IEX/SIP feed tracking, missing-segment detection</text>
+
+  <!-- Branch: Cache + Alpaca -->
+  <rect x="20" y="275" width="170" height="52" rx="8" fill="#f1f5f9" stroke="#64748b" stroke-width="1" stroke-dasharray="4,3"/>
+  <text x="105" y="297" text-anchor="middle" class="box-label">Parquet Cache</text>
+  <text x="105" y="313" text-anchor="middle" class="box-detail">Hybrid provenance sidecar</text>
+
+  <rect x="670" y="275" width="170" height="52" rx="8" fill="#f1f5f9" stroke="#64748b" stroke-width="1" stroke-dasharray="4,3"/>
+  <text x="755" y="297" text-anchor="middle" class="box-label">Alpaca API</text>
+  <text x="755" y="313" text-anchor="middle" class="box-detail">Historical bars (IEX/SIP)</text>
+
+  <line x1="230" y1="301" x2="190" y2="301" class="arrow-branch"/>
+  <line x1="630" y1="301" x2="670" y2="301" class="arrow-branch"/>
+
+  <!-- Arrow 4→5 -->
+  <line x1="430" y1="331" x2="430" y2="356" class="arrow"/>
+
+  <!-- Step 5: Walk-Forward -->
+  <rect x="200" y="356" width="460" height="70" rx="8" fill="#d1fae5" stroke="#059669" stroke-width="1.5"/>
+  <text x="430" y="378" text-anchor="middle" class="box-label">5. Walk-Forward Optimization</text>
+  <text x="430" y="394" text-anchor="middle" class="box-detail">Rolling train/validation windows → BatchEngine (55+ features)</text>
+  <text x="430" y="408" text-anchor="middle" class="box-detail">→ Nevergrad hyperparameter search → VectorBT backtest scoring</text>
+
+  <!-- Side detail boxes -->
+  <rect x="20" y="360" width="150" height="42" rx="6" fill="#ecfdf5" stroke="#059669" stroke-width="0.8"/>
+  <text x="95" y="378" text-anchor="middle" class="box-label">BatchEngine</text>
+  <text x="95" y="392" text-anchor="middle" class="box-detail">55+ technical indicators</text>
+  <line x1="170" y1="381" x2="200" y2="381" class="arrow-branch"/>
+
+  <rect x="690" y="360" width="150" height="42" rx="6" fill="#ecfdf5" stroke="#059669" stroke-width="0.8"/>
+  <text x="765" y="378" text-anchor="middle" class="box-label">VectorBT</text>
+  <text x="765" y="392" text-anchor="middle" class="box-detail">Vectorized backtest scoring</text>
+  <line x1="660" y1="381" x2="690" y2="381" class="arrow-branch"/>
+
+  <!-- Arrow 5→6 -->
+  <line x1="430" y1="426" x2="430" y2="451" class="arrow"/>
+
+  <!-- Step 6: Strategy + Risk -->
+  <rect x="230" y="451" width="400" height="60" rx="8" fill="#d1fae5" stroke="#059669" stroke-width="1.5"/>
+  <text x="430" y="473" text-anchor="middle" class="box-label">6. Strategy Evaluation + Portfolio Risk</text>
+  <text x="430" y="487" text-anchor="middle" class="box-detail">CompositeStrategy regime-gated signals</text>
+  <text x="430" y="501" text-anchor="middle" class="box-detail">PortfolioRiskManager multi-constraint validation</text>
+
+  <!-- Arrow 6→7 -->
+  <line x1="430" y1="511" x2="430" y2="536" class="arrow"/>
+
+  <!-- Step 7: Confidence Baselines -->
+  <rect x="250" y="536" width="360" height="48" rx="8" fill="#d1fae5" stroke="#059669" stroke-width="1.5"/>
+  <text x="430" y="558" text-anchor="middle" class="box-label">7. Sector/Industry Confidence Baselines</text>
+  <text x="430" y="572" text-anchor="middle" class="box-detail">Cohort context: industry → sector → overall fallback</text>
+
+  <!-- Arrow 7→8 -->
+  <line x1="430" y1="584" x2="430" y2="609" class="arrow"/>
+
+  <!-- Step 8: Persist -->
+  <rect x="200" y="609" width="460" height="60" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="430" y="631" text-anchor="middle" class="box-label">8. Parameter Promotion + Artifact Storage</text>
+  <text x="430" y="645" text-anchor="middle" class="box-detail">Optimized params → PostgreSQL | Full artifacts → S3</text>
+  <text x="430" y="659" text-anchor="middle" class="box-detail">History contract status, fetch provenance, run decisions</text>
+
+  <!-- Persist targets -->
+  <rect x="20" y="615" width="140" height="48" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="0.8"/>
+  <text x="90" y="636" text-anchor="middle" class="box-label">PostgreSQL</text>
+  <text x="90" y="650" text-anchor="middle" class="box-detail">Params, metadata, jobs</text>
+  <line x1="160" y1="639" x2="200" y2="639" class="arrow-persist"/>
+
+  <rect x="700" y="615" width="140" height="48" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="0.8"/>
+  <text x="770" y="636" text-anchor="middle" class="box-label">AWS S3</text>
+  <text x="770" y="650" text-anchor="middle" class="box-detail">Transaction logs, artifacts</text>
+  <line x1="660" y1="639" x2="700" y2="639" class="arrow-persist"/>
+
+  <!-- Arrow 8→9 -->
+  <line x1="430" y1="669" x2="430" y2="694" class="arrow-return"/>
+
+  <!-- Step 9: Response -->
+  <rect x="240" y="694" width="380" height="55" rx="8" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="430" y="716" text-anchor="middle" class="box-label">9. API Response → Dashboard</text>
+  <text x="430" y="730" text-anchor="middle" class="box-detail">Per-symbol results, confidence baselines, promotion controls</text>
+  <text x="430" y="742" text-anchor="middle" class="box-detail">History contract status, fetch provenance, run decision outcomes</text>
+
+  <!-- Legend -->
+  <rect x="20" y="770" width="820" height="35" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="40" y1="790" x2="70" y2="790" style="stroke: #2563eb; stroke-width: 2;"/>
+  <text x="78" y="794" class="box-detail">Main flow</text>
+  <line x1="150" y1="790" x2="180" y2="790" style="stroke: #059669; stroke-width: 1.5;"/>
+  <text x="188" y="794" class="box-detail">Branch / sub-system</text>
+  <line x1="310" y1="790" x2="340" y2="790" style="stroke: #d97706; stroke-width: 1.5;"/>
+  <text x="348" y="794" class="box-detail">Persistence</text>
+  <line x1="430" y1="790" x2="460" y2="790" style="stroke: #7c3aed; stroke-width: 1.5; stroke-dasharray: 6,3;"/>
+  <text x="468" y="794" class="box-detail">Response return</text>
+  <rect x="560" y="782" width="16" height="16" rx="3" fill="#f1f5f9" stroke="#64748b" stroke-width="1" stroke-dasharray="4,3"/>
+  <text x="584" y="794" class="box-detail">External system</text>
+</svg>

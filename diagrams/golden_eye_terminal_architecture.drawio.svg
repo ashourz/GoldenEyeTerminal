@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     version="1.1" width="920" height="740" viewBox="-0.5 -0.5 920 740"
+     content="&lt;mxGraphModel&gt;&lt;root&gt;&lt;mxCell id=&quot;0&quot;/&gt;&lt;mxCell id=&quot;1&quot; parent=&quot;0&quot;/&gt;&lt;/root&gt;&lt;/mxGraphModel&gt;">
+  <defs>
+    <style type="text/css">
+      .title { font: bold 18px Inter, Arial, sans-serif; fill: #1a1a2e; }
+      .layer-label { font: bold 13px Inter, Arial, sans-serif; fill: #ffffff; }
+      .box-label { font: bold 11px Inter, Arial, sans-serif; fill: #1a1a2e; }
+      .box-detail { font: 10px Inter, Arial, sans-serif; fill: #555; }
+      .external-label { font: bold 11px Inter, Arial, sans-serif; fill: #1a1a2e; }
+      .arrow { stroke: #666; stroke-width: 1.5; fill: none; marker-end: url(#arrowhead); }
+      .arrow-dashed { stroke: #999; stroke-width: 1.2; fill: none; stroke-dasharray: 6,3; marker-end: url(#arrowhead-light); }
+    </style>
+    <marker id="arrowhead" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#666"/>
+    </marker>
+    <marker id="arrowhead-light" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#999"/>
+    </marker>
+  </defs>
+
+  <rect x="-0.5" y="-0.5" width="920" height="740" rx="12" fill="#ffffff"/>
+
+  <!-- Title -->
+  <rect x="20" y="10" width="880" height="32" rx="8" fill="#1e293b"/>
+  <text x="460" y="32" text-anchor="middle" style="font: bold 16px Inter, Arial, sans-serif; fill: #ffffff;">AlgoRoyale — System Architecture</text>
+
+  <!-- ═══ PRESENTATION LAYER ═══ -->
+  <rect x="20" y="55" width="880" height="95" rx="8" fill="#2563eb" opacity="0.12" stroke="#2563eb" stroke-width="1.5"/>
+  <rect x="20" y="55" width="880" height="24" rx="8" fill="#2563eb"/>
+  <text x="460" y="72" text-anchor="middle" class="layer-label">Presentation — Next.js 15 + React 19</text>
+
+  <rect x="40" y="90" width="170" height="48" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1"/>
+  <text x="125" y="110" text-anchor="middle" class="box-label">Dashboard UI</text>
+  <text x="125" y="124" text-anchor="middle" class="box-detail">Lightweight Charts, Material</text>
+
+  <rect x="230" y="90" width="170" height="48" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1"/>
+  <text x="315" y="110" text-anchor="middle" class="box-label">Optimization View</text>
+  <text x="315" y="124" text-anchor="middle" class="box-detail">Parameter promotion controls</text>
+
+  <rect x="420" y="90" width="170" height="48" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1"/>
+  <text x="505" y="110" text-anchor="middle" class="box-label">Live Trading Monitor</text>
+  <text x="505" y="124" text-anchor="middle" class="box-detail">Real-time charts, alerts</text>
+
+  <rect x="610" y="90" width="140" height="48" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1"/>
+  <text x="680" y="110" text-anchor="middle" class="box-label">Firebase Auth</text>
+  <text x="680" y="124" text-anchor="middle" class="box-detail">Env-scoped access</text>
+
+  <rect x="770" y="90" width="110" height="48" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1"/>
+  <text x="825" y="110" text-anchor="middle" class="box-label">CLI Clients</text>
+  <text x="825" y="124" text-anchor="middle" class="box-detail">optimize, backtest</text>
+
+  <!-- ═══ API LAYER ═══ -->
+  <rect x="20" y="175" width="880" height="110" rx="8" fill="#7c3aed" opacity="0.12" stroke="#7c3aed" stroke-width="1.5"/>
+  <rect x="20" y="175" width="880" height="24" rx="8" fill="#7c3aed"/>
+  <text x="460" y="192" text-anchor="middle" class="layer-label">API Layer — FastAPI + Uvicorn (30+ routes)</text>
+
+  <rect x="40" y="210" width="130" height="60" rx="6" fill="#ede9fe" stroke="#7c3aed" stroke-width="1"/>
+  <text x="105" y="232" text-anchor="middle" class="box-label">optimize.py</text>
+  <text x="105" y="246" text-anchor="middle" class="box-detail">Jobs, promotion,</text>
+  <text x="105" y="258" text-anchor="middle" class="box-detail">qualification</text>
+
+  <rect x="185" y="210" width="130" height="60" rx="6" fill="#ede9fe" stroke="#7c3aed" stroke-width="1"/>
+  <text x="250" y="232" text-anchor="middle" class="box-label">backtest.py</text>
+  <text x="250" y="246" text-anchor="middle" class="box-detail">Job submit, status,</text>
+  <text x="250" y="258" text-anchor="middle" class="box-detail">result retrieval</text>
+
+  <rect x="330" y="210" width="130" height="60" rx="6" fill="#ede9fe" stroke="#7c3aed" stroke-width="1"/>
+  <text x="395" y="232" text-anchor="middle" class="box-label">autotrade.py</text>
+  <text x="395" y="246" text-anchor="middle" class="box-detail">Session lifecycle,</text>
+  <text x="395" y="258" text-anchor="middle" class="box-detail">subprocess mgmt</text>
+
+  <rect x="475" y="210" width="130" height="60" rx="6" fill="#ede9fe" stroke="#7c3aed" stroke-width="1"/>
+  <text x="540" y="232" text-anchor="middle" class="box-label">signals / market</text>
+  <text x="540" y="246" text-anchor="middle" class="box-detail">Real-time data,</text>
+  <text x="540" y="258" text-anchor="middle" class="box-detail">streaming feeds</text>
+
+  <rect x="620" y="210" width="130" height="60" rx="6" fill="#ede9fe" stroke="#7c3aed" stroke-width="1"/>
+  <text x="685" y="232" text-anchor="middle" class="box-label">remediation</text>
+  <text x="685" y="246" text-anchor="middle" class="box-detail">Blocked symbol</text>
+  <text x="685" y="258" text-anchor="middle" class="box-detail">audit / repair</text>
+
+  <rect x="765" y="210" width="120" height="60" rx="6" fill="#ede9fe" stroke="#7c3aed" stroke-width="1"/>
+  <text x="825" y="232" text-anchor="middle" class="box-label">account / audit</text>
+  <text x="825" y="246" text-anchor="middle" class="box-detail">Health, ops,</text>
+  <text x="825" y="258" text-anchor="middle" class="box-detail">compliance</text>
+
+  <!-- ═══ DOMAIN LAYER ═══ -->
+  <rect x="20" y="310" width="880" height="170" rx="8" fill="#059669" opacity="0.10" stroke="#059669" stroke-width="1.5"/>
+  <rect x="20" y="310" width="880" height="24" rx="8" fill="#059669"/>
+  <text x="460" y="327" text-anchor="middle" class="layer-label">Domain Services — DI Containers</text>
+
+  <!-- Row 1 -->
+  <rect x="40" y="345" width="165" height="48" rx="6" fill="#d1fae5" stroke="#059669" stroke-width="1"/>
+  <text x="122" y="365" text-anchor="middle" class="box-label">WalkForwardOptimizer</text>
+  <text x="122" y="379" text-anchor="middle" class="box-detail">Nevergrad + VectorBT</text>
+
+  <rect x="220" y="345" width="165" height="48" rx="6" fill="#d1fae5" stroke="#059669" stroke-width="1"/>
+  <text x="302" y="365" text-anchor="middle" class="box-label">CompositeStrategy</text>
+  <text x="302" y="379" text-anchor="middle" class="box-detail">Regime-gated signals</text>
+
+  <rect x="400" y="345" width="165" height="48" rx="6" fill="#d1fae5" stroke="#059669" stroke-width="1"/>
+  <text x="482" y="365" text-anchor="middle" class="box-label">Feature Engines</text>
+  <text x="482" y="379" text-anchor="middle" class="box-detail">Batch + Stream (55+ indicators)</text>
+
+  <rect x="580" y="345" width="155" height="48" rx="6" fill="#d1fae5" stroke="#059669" stroke-width="1"/>
+  <text x="657" y="365" text-anchor="middle" class="box-label">BacktestEngine</text>
+  <text x="657" y="379" text-anchor="middle" class="box-detail">Simulation, stops, settlement</text>
+
+  <rect x="750" y="345" width="135" height="48" rx="6" fill="#d1fae5" stroke="#059669" stroke-width="1"/>
+  <text x="817" y="365" text-anchor="middle" class="box-label">TradingPipeline</text>
+  <text x="817" y="379" text-anchor="middle" class="box-detail">Feature→Signal→Order</text>
+
+  <!-- Row 2 -->
+  <rect x="40" y="405" width="165" height="48" rx="6" fill="#d1fae5" stroke="#059669" stroke-width="1"/>
+  <text x="122" y="425" text-anchor="middle" class="box-label">PortfolioRiskManager</text>
+  <text x="122" y="439" text-anchor="middle" class="box-detail">Multi-constraint enforcement</text>
+
+  <rect x="220" y="405" width="165" height="48" rx="6" fill="#d1fae5" stroke="#059669" stroke-width="1"/>
+  <text x="302" y="425" text-anchor="middle" class="box-label">AnomalyDetector</text>
+  <text x="302" y="439" text-anchor="middle" class="box-detail">Signal / P&amp;L monitoring</text>
+
+  <rect x="400" y="405" width="165" height="48" rx="6" fill="#d1fae5" stroke="#059669" stroke-width="1"/>
+  <text x="482" y="425" text-anchor="middle" class="box-label">DecisionLogger</text>
+  <text x="482" y="439" text-anchor="middle" class="box-detail">Full trade audit trail</text>
+
+  <rect x="580" y="405" width="155" height="48" rx="6" fill="#d1fae5" stroke="#059669" stroke-width="1"/>
+  <text x="657" y="425" text-anchor="middle" class="box-label">SymbolPools</text>
+  <text x="657" y="439" text-anchor="middle" class="box-detail">Lifecycle management</text>
+
+  <rect x="750" y="405" width="135" height="48" rx="6" fill="#d1fae5" stroke="#059669" stroke-width="1"/>
+  <text x="817" y="425" text-anchor="middle" class="box-label">Reporting</text>
+  <text x="817" y="439" text-anchor="middle" class="box-detail">Contract, provenance, telemetry</text>
+
+  <!-- ═══ DATA / PERSISTENCE LAYER ═══ -->
+  <rect x="20" y="505" width="880" height="95" rx="8" fill="#d97706" opacity="0.12" stroke="#d97706" stroke-width="1.5"/>
+  <rect x="20" y="505" width="880" height="24" rx="8" fill="#d97706"/>
+  <text x="460" y="522" text-anchor="middle" class="layer-label">Data &amp; Persistence</text>
+
+  <rect x="40" y="540" width="170" height="48" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1"/>
+  <text x="125" y="560" text-anchor="middle" class="box-label">PostgreSQL</text>
+  <text x="125" y="574" text-anchor="middle" class="box-detail">SQLAlchemy 2.0 + Alembic</text>
+
+  <rect x="230" y="540" width="170" height="48" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1"/>
+  <text x="315" y="560" text-anchor="middle" class="box-label">AWS S3</text>
+  <text x="315" y="574" text-anchor="middle" class="box-detail">Optimization artifacts</text>
+
+  <rect x="420" y="540" width="170" height="48" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1"/>
+  <text x="505" y="560" text-anchor="middle" class="box-label">Parquet Cache</text>
+  <text x="505" y="574" text-anchor="middle" class="box-detail">Hybrid provenance tracking</text>
+
+  <rect x="610" y="540" width="140" height="48" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1"/>
+  <text x="680" y="560" text-anchor="middle" class="box-label">Config / INI</text>
+  <text x="680" y="574" text-anchor="middle" class="box-detail">Env-specific settings</text>
+
+  <rect x="770" y="540" width="115" height="48" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1"/>
+  <text x="827" y="560" text-anchor="middle" class="box-label">Watchlists</text>
+  <text x="827" y="574" text-anchor="middle" class="box-detail">Symbol universes</text>
+
+  <!-- ═══ EXTERNAL SYSTEMS ═══ -->
+  <rect x="100" y="640" width="200" height="55" rx="10" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <text x="200" y="664" text-anchor="middle" class="external-label">Alpaca Brokerage</text>
+  <text x="200" y="680" text-anchor="middle" class="box-detail">Orders, Positions, Account</text>
+
+  <rect x="360" y="640" width="200" height="55" rx="10" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <text x="460" y="664" text-anchor="middle" class="external-label">Alpaca Market Data</text>
+  <text x="460" y="680" text-anchor="middle" class="box-detail">Historical + Streaming (IEX/SIP)</text>
+
+  <rect x="620" y="640" width="200" height="55" rx="10" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <text x="720" y="664" text-anchor="middle" class="external-label">Firebase</text>
+  <text x="720" y="680" text-anchor="middle" class="box-detail">Auth tokens, user management</text>
+
+</svg>

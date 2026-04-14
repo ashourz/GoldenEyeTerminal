@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     version="1.1" width="860" height="780" viewBox="-0.5 -0.5 860 780"
+     content="&lt;mxGraphModel&gt;&lt;root&gt;&lt;mxCell id=&quot;0&quot;/&gt;&lt;mxCell id=&quot;1&quot; parent=&quot;0&quot;/&gt;&lt;/root&gt;&lt;/mxGraphModel&gt;">
+  <defs>
+    <style type="text/css">
+      .box-label { font: bold 11px Inter, Arial, sans-serif; fill: #1a1a2e; }
+      .box-detail { font: 10px Inter, Arial, sans-serif; fill: #555; }
+      .arrow { stroke: #2563eb; stroke-width: 2; fill: none; marker-end: url(#bluearrow); }
+      .arrow-branch { stroke: #059669; stroke-width: 1.5; fill: none; marker-end: url(#greenarrow); }
+      .arrow-risk { stroke: #dc2626; stroke-width: 1.5; fill: none; marker-end: url(#redarrow); }
+      .arrow-monitor { stroke: #d97706; stroke-width: 1.5; fill: none; marker-end: url(#amberarrow); }
+      .arrow-return { stroke: #7c3aed; stroke-width: 1.5; fill: none; stroke-dasharray: 6,3; marker-end: url(#purplearrow); }
+    </style>
+    <marker id="bluearrow" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#2563eb"/>
+    </marker>
+    <marker id="greenarrow" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#059669"/>
+    </marker>
+    <marker id="redarrow" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#dc2626"/>
+    </marker>
+    <marker id="amberarrow" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#d97706"/>
+    </marker>
+    <marker id="purplearrow" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#7c3aed"/>
+    </marker>
+  </defs>
+
+  <rect x="-0.5" y="-0.5" width="860" height="780" rx="12" fill="#ffffff"/>
+
+  <!-- Title -->
+  <rect x="20" y="10" width="820" height="32" rx="8" fill="#1e293b"/>
+  <text x="430" y="32" text-anchor="middle" style="font: bold 16px Inter, Arial, sans-serif; fill: #ffffff;">AlgoRoyale — Live Trading Runtime Flow</text>
+
+  <!-- Step 1: Session Start -->
+  <rect x="280" y="58" width="300" height="50" rx="25" fill="#2563eb" stroke="#1d4ed8" stroke-width="1.5"/>
+  <text x="430" y="80" text-anchor="middle" style="font: bold 12px Inter, Arial, sans-serif; fill: #ffffff;">1. Autotrade session start</text>
+  <text x="430" y="94" text-anchor="middle" style="font: 10px Inter, Arial, sans-serif; fill: #dbeafe;">Subprocess spawned via auto_trader.py</text>
+
+  <line x1="430" y1="108" x2="430" y2="130" class="arrow"/>
+
+  <!-- Step 2: Market Hours Guard -->
+  <rect x="260" y="130" width="340" height="48" rx="8" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="430" y="152" text-anchor="middle" class="box-label">2. Market Hours Guard</text>
+  <text x="430" y="166" text-anchor="middle" class="box-detail">Session-aware gating — NYSE calendar + DST handling</text>
+
+  <!-- Outside hours branch -->
+  <rect x="650" y="130" width="170" height="48" rx="8" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1"/>
+  <text x="735" y="152" text-anchor="middle" class="box-label">Outside hours</text>
+  <text x="735" y="166" text-anchor="middle" class="box-detail">Sleep until next open</text>
+  <line x1="600" y1="154" x2="650" y2="154" class="arrow-branch" style="stroke: #94a3b8; marker-end: none;"/>
+  <polygon points="646,151 654,154 646,157" fill="#94a3b8"/>
+
+  <line x1="430" y1="178" x2="430" y2="200" class="arrow"/>
+
+  <!-- Step 3: Warmup + History Preflight -->
+  <rect x="230" y="200" width="400" height="55" rx="8" fill="#d1fae5" stroke="#059669" stroke-width="1.5"/>
+  <text x="430" y="222" text-anchor="middle" class="box-label">3. Warmup Cache + History Preflight</text>
+  <text x="430" y="236" text-anchor="middle" class="box-detail">Strict history contract enforced — same as optimize/backtest</text>
+  <text x="430" y="248" text-anchor="middle" class="box-detail">Symbols failing preflight rejected before signal loop</text>
+
+  <line x1="430" y1="255" x2="430" y2="277" class="arrow"/>
+
+  <!-- Step 4: Streaming Data -->
+  <rect x="250" y="277" width="360" height="48" rx="8" fill="#d1fae5" stroke="#059669" stroke-width="1.5"/>
+  <text x="430" y="299" text-anchor="middle" class="box-label">4. Streaming Market Data</text>
+  <text x="430" y="313" text-anchor="middle" class="box-detail">Alpaca WebSocket feed with stream resilience layer</text>
+
+  <!-- External: Alpaca Stream -->
+  <rect x="20" y="277" width="170" height="48" rx="8" fill="#f1f5f9" stroke="#64748b" stroke-width="1" stroke-dasharray="4,3"/>
+  <text x="105" y="299" text-anchor="middle" class="box-label">Alpaca Stream</text>
+  <text x="105" y="313" text-anchor="middle" class="box-detail">Real-time bars + quotes</text>
+  <line x1="190" y1="301" x2="250" y2="301" class="arrow-branch"/>
+
+  <line x1="430" y1="325" x2="430" y2="347" class="arrow"/>
+
+  <!-- Step 5: Stream Feature Engine -->
+  <rect x="250" y="347" width="360" height="55" rx="8" fill="#d1fae5" stroke="#059669" stroke-width="1.5"/>
+  <text x="430" y="369" text-anchor="middle" class="box-label">5. StreamEngine — Feature Computation</text>
+  <text x="430" y="383" text-anchor="middle" class="box-detail">55+ indicators computed incrementally per tick</text>
+  <text x="430" y="395" text-anchor="middle" class="box-detail">Output identical to BatchEngine for same data</text>
+
+  <line x1="430" y1="402" x2="430" y2="424" class="arrow"/>
+
+  <!-- Step 6: Regime + Strategy -->
+  <rect x="230" y="424" width="400" height="55" rx="8" fill="#d1fae5" stroke="#059669" stroke-width="1.5"/>
+  <text x="430" y="446" text-anchor="middle" class="box-label">6. Regime Classification + CompositeStrategy</text>
+  <text x="430" y="460" text-anchor="middle" class="box-detail">Regime gate selects handler: TrendFollow | MeanReversion | MomentumBreakout</text>
+  <text x="430" y="472" text-anchor="middle" class="box-detail">Signal generated with confidence + sector baseline context</text>
+
+  <line x1="430" y1="479" x2="430" y2="501" class="arrow"/>
+
+  <!-- Step 7: Risk Validation -->
+  <rect x="250" y="501" width="360" height="55" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="430" y="523" text-anchor="middle" class="box-label">7. PortfolioRiskManager Validation</text>
+  <text x="430" y="537" text-anchor="middle" class="box-detail">Position size, margin, sector exposure, daily loss limit</text>
+  <text x="430" y="549" text-anchor="middle" class="box-detail">PDT rules, cash reserve — reject or approve order</text>
+
+  <!-- Rejected branch -->
+  <rect x="660" y="505" width="170" height="44" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="1"/>
+  <text x="745" y="524" text-anchor="middle" class="box-label">Order rejected</text>
+  <text x="745" y="538" text-anchor="middle" class="box-detail">Constraint violation logged</text>
+  <line x1="610" y1="527" x2="660" y2="527" class="arrow-risk"/>
+
+  <line x1="430" y1="556" x2="430" y2="578" class="arrow"/>
+
+  <!-- Step 8: Broker Execution -->
+  <rect x="260" y="578" width="340" height="48" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="430" y="600" text-anchor="middle" class="box-label">8. Alpaca Broker Adapter — Order Execution</text>
+  <text x="430" y="614" text-anchor="middle" class="box-detail">Submit order via Alpaca Trading API</text>
+
+  <!-- External: Alpaca Broker -->
+  <rect x="20" y="578" width="170" height="48" rx="8" fill="#f1f5f9" stroke="#64748b" stroke-width="1" stroke-dasharray="4,3"/>
+  <text x="105" y="600" text-anchor="middle" class="box-label">Alpaca Brokerage</text>
+  <text x="105" y="614" text-anchor="middle" class="box-detail">Order fill, position update</text>
+  <line x1="190" y1="602" x2="260" y2="602" class="arrow-branch"/>
+
+  <line x1="430" y1="626" x2="430" y2="648" class="arrow"/>
+
+  <!-- Step 9: Monitoring + Logging -->
+  <rect x="200" y="648" width="460" height="60" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="430" y="670" text-anchor="middle" class="box-label">9. Production Hardening Layer</text>
+  <text x="430" y="684" text-anchor="middle" class="box-detail">PositionMonitor (real-time P&amp;L) · AnomalyDetector (signal/P&amp;L drift)</text>
+  <text x="430" y="698" text-anchor="middle" class="box-detail">DecisionLogger (audit trail) · AlertDispatcher (degradation alerts)</text>
+
+  <!-- Loop-back arrow -->
+  <path d="M 200 678 L 40 678 Q 30 678 30 668 L 30 310 Q 30 301 40 301 L 250 301" class="arrow-return" fill="none"/>
+  <text x="38" y="498" text-anchor="start" style="font: bold 10px Inter, Arial, sans-serif; fill: #7c3aed; opacity: 0.8;">Signal</text>
+  <text x="38" y="510" text-anchor="start" style="font: bold 10px Inter, Arial, sans-serif; fill: #7c3aed; opacity: 0.8;">loop</text>
+
+  <!-- Legend -->
+  <rect x="20" y="730" width="820" height="35" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="40" y1="750" x2="70" y2="750" style="stroke: #2563eb; stroke-width: 2;"/>
+  <text x="78" y="754" class="box-detail">Main flow</text>
+  <line x1="150" y1="750" x2="180" y2="750" style="stroke: #059669; stroke-width: 1.5;"/>
+  <text x="188" y="754" class="box-detail">External system</text>
+  <line x1="290" y1="750" x2="320" y2="750" style="stroke: #dc2626; stroke-width: 1.5;"/>
+  <text x="328" y="754" class="box-detail">Risk rejection</text>
+  <line x1="420" y1="750" x2="450" y2="750" style="stroke: #d97706; stroke-width: 1.5;"/>
+  <text x="458" y="754" class="box-detail">Monitoring</text>
+  <line x1="540" y1="750" x2="570" y2="750" style="stroke: #7c3aed; stroke-width: 1.5; stroke-dasharray: 6,3;"/>
+  <text x="578" y="754" class="box-detail">Signal loop (continuous)</text>
+  <rect x="700" y="742" width="16" height="16" rx="3" fill="#f1f5f9" stroke="#64748b" stroke-width="1" stroke-dasharray="4,3"/>
+  <text x="724" y="754" class="box-detail">External</text>
+</svg>
