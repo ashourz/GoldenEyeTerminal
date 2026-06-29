@@ -6,7 +6,7 @@
 
 ## Overview
 
-A production-grade algorithmic trading platform that automates the full research-to-live pipeline: walk-forward parameter optimization, regime-aware signal generation, risk-constrained order execution, and real-time position monitoring. Built with Python/FastAPI (backend) and Next.js/React (dashboard), backed by PostgreSQL, S3, and Alpaca brokerage APIs. The system enforces execution fidelity across backtest, optimization, and live trading modes through a shared feature pipeline, session-aware history qualification, and multi-constraint portfolio risk management.
+A production-grade algorithmic trading platform that automates the full validation-to-live pipeline: session-aware backtesting, regime/context-aware signal generation, risk-constrained order execution, and real-time position monitoring. Built with Python/FastAPI (backend) and Next.js/React (dashboard), backed by PostgreSQL, S3, and Alpaca brokerage APIs. The system enforces execution fidelity across backtest and live trading modes through a shared feature pipeline, runtime input validation, and multi-constraint portfolio risk management.
 
 ---
 
@@ -20,18 +20,18 @@ A production-grade algorithmic trading platform that automates the full research
 |-------|---------------|----------------|
 | Presentation | Dashboard UI, portfolio visualization, operator controls | Next.js 15, React 19, Lightweight Charts, Firebase Auth |
 | API | REST endpoints, auth gating, rate limiting, job coordination | FastAPI, Uvicorn, 30+ route modules |
-| Domain | Optimization, backtesting, signal generation, risk management, hardening | WalkForwardOptimizer, CompositeStrategy, PortfolioRiskManager, AnomalyDetector |
+| Domain | Backtesting, signal generation, risk management, hardening | MomentumStrategy, PredictiveTrustMomentumPortfolio, PortfolioRiskManager, AnomalyDetector |
 | Data | Persistence, caching, external API integration | PostgreSQL/SQLAlchemy, S3, Alpaca APIs, Parquet cache |
 
 ### Data Flow
 
 ![Data Flow](diagrams/golden_eye_terminal_dataflow.drawio.svg)
 
-### Symbol Lifecycle
+### Runtime Readiness States
 
-![Symbol Lifecycle](diagrams/golden_eye_terminal_statemachine.drawio.svg)
+![Runtime Readiness States](diagrams/golden_eye_terminal_statemachine.drawio.svg)
 
-Symbols progress through a managed lifecycle: Staging → Qualified → Active Runtime, with transitions governed by history qualification, repair classification, and sector coverage gates.
+The runtime state map shows session preflight, readiness activation, live execution, and controlled pause/restart handling under operator supervision.
 
 ### Live Trading Runtime
 
@@ -41,55 +41,47 @@ The live trading loop runs as a managed subprocess: market hours guard → warmu
 
 ---
 
+## Current Runtime Operations
+
+- **Env-targeted migrations:** use `poetry run migrate_db --env <dev_integration|prod_paper|prod_live>` before runtime start/restart when schema changes are introduced.
+- **Current-session signals path:** dashboard signals now read through the current-session API path so live-session resolution stays aligned with active runtime state.
+- **Live stream self-healing:** stream watchdog now restarts when bars stall even if websocket transport heartbeats continue.
+- **Dashboard shutdown reliability:** `dashboard_shutdown` / `shutdown_all` now identify Next.js processes by command line and working directory.
+
+---
+
 ## Key Modules
 
-### `optimizer/walk_forward.py`
+### `strategy/momentum.py`
 
-**Purpose:** Cross-validated parameter optimization using rolling walk-forward windows with Nevergrad evolutionary search and VectorBT-backed backtest scoring.
+**Purpose:** Baseline momentum strategy used by active strategy-library resolution paths.
 
 **Interface:**
 
 ```python
-class WalkForwardOptimizer:
-    """Walk-forward optimization with rolling train/validation windows.
+class MomentumStrategy:
+    """Baseline momentum evaluator used in active runtime paths."""
 
-    Splits historical data into overlapping windows, runs Nevergrad
-    hyperparameter search on each training set, validates on held-out
-    data, and promotes parameters that generalize across all windows.
-    """
-
-    def optimize(
-        self,
-        symbol: str,
-        history: pd.DataFrame,
-        *,
-        n_windows: int = 5,
-        budget: int = 200,
-    ) -> OptimizationResult:
+    def evaluate(self, row: Mapping[Any, Any], **_: Any) -> StrategySignal:
         ...
 ```
 
-### `strategy/composite.py`
+### `strategy/portfolio/predictive_trust_momentum.py`
 
-**Purpose:** Regime-gated composite strategy that delegates signal generation to specialized handlers (TrendFollow, MeanReversion, MomentumBreakout) based on runtime regime classification.
+**Purpose:** Portfolio-level strategy orchestrator that combines trust scoring, regime/context gates, and state-aware entry/exit decisions under a single runtime decision model.
 
 **Interface:**
 
 ```python
-class CompositeStrategy:
-    """Regime-aware signal generator.
+class PredictiveTrustMomentumPortfolio:
+    """Portfolio strategy orchestrator for live/backtest parity."""
 
-    Classifies the current market regime then delegates to the
-    appropriate regime-specific strategy handler. Each handler
-    produces independent signals that are combined via the
-    composite's weighting policy.
-    """
-
-    def generate_signal(
+    def step(
         self,
-        features: FeatureSet,
-        regime: RegimeClassification,
-    ) -> Signal:
+        bar_ts: pd.Timestamp,
+        features_by_symbol: dict[str, pd.Series],
+        runtime_context: PortfolioRuntimeContext,
+    ) -> list[PortfolioDecision]:
         ...
 ```
 
@@ -173,10 +165,10 @@ class AnomalyDetector:
 
 | Decision | Choice | Rationale | Tradeoff |
 |----------|--------|-----------|----------|
-| Strategy architecture | Regime-aware composite with delegation | Markets exhibit different statistical properties across regimes; specialization outperforms one-size-fits-all | Parameter space grows with regime count; managed by joint walk-forward optimization |
+| Strategy architecture | Portfolio orchestrator with stateful trust/risk decisioning | Keeps live and backtest behavior aligned under one runtime contract | Richer config/state management; mitigated by strict validation and telemetry |
 | Optimization method | Walk-forward with Nevergrad search | Fixed train/test splits overfit; rolling windows enforce generalization across time periods | Computationally expensive; mitigated by VectorBT vectorized scoring |
 | Feature parity | Shared registry with Batch/Stream engines | Feature divergence between research and production is the primary source of live trading regression | Stream engine inherits warmup complexity; managed by explicit warmup buffer |
-| Data qualification | 98,280-bar session-aware continuity gate | Insufficient history produces unreliable backtests misread as poor strategy quality | Aggressive threshold blocks some tradeable symbols; remediation workflow enables repair |
+| Session input validation | Session-scoped schema/contract checks before execution | Invalid or mismatched inputs should fail early before they can distort validation or live behavior | Tight validation can reject marginal inputs; accepted for runtime correctness |
 | Dependency management | DI containers (dependency_injector) | 520 files with zero import cycles requires explicit wiring; enables test suite with injectable mocks | Verbose container configuration; accepted for testability and correctness |
 | Cache lineage | Hybrid provenance tracking per range | Mixed IEX/SIP feeds produce non-reproducible results without explicit feed tracking | Metadata overhead; accepted because silent feed mixing caused real qualification failures |
 
@@ -184,43 +176,34 @@ class AnomalyDetector:
 
 ## Example Code
 
-### Regime-Gated Signal Dispatch
+### Portfolio Strategy Decision Step
 
 ```python
-class CompositeStrategy:
-    def generate_signal(self, features: FeatureSet, regime: RegimeClassification) -> Signal:
-        handler = self._handlers.get(regime.label)
-        if handler is None:
-            return Signal.neutral(reason="no handler for regime")
-
-        raw_signal = handler.generate(features)
-        weighted = raw_signal.apply_weight(self._weights[regime.label])
-        return weighted
+class PredictiveTrustMomentumPortfolio:
+    def step(
+        self,
+        bar_ts: pd.Timestamp,
+        features_by_symbol: dict[str, pd.Series],
+        runtime_context: PortfolioRuntimeContext,
+    ) -> list[PortfolioDecision]:
+        decisions = self._score_and_rank_entries(features_by_symbol, runtime_context)
+        return self._apply_state_and_risk_gates(bar_ts, decisions, runtime_context)
 ```
 
-**Why this matters:** Signal generation is regime-conditional — the same feature set produces different signals depending on market conditions. This prevents a trend-following strategy from generating signals during mean-reverting markets.
+**Why this matters:** Decisioning remains portfolio-aware and stateful, so entry/exit behavior, trust scoring, and risk gates are evaluated consistently in both replay and live modes.
 
-### Session-Aware History Qualification
+### Session Input Validation
 
 ```python
-def check_qualification(symbol: str, bars: pd.DataFrame) -> QualificationResult:
-    regular_bars = bars[bars["session"] == "regular"]
-    bar_count = len(regular_bars)
-
-    if bar_count < REQUIRED_BARS:
-        return QualificationResult(
-            qualified=False,
-            bar_count=bar_count,
-            required=REQUIRED_BARS,
-            gap=REQUIRED_BARS - bar_count,
-            classification="blocked-replacement-preferred"
-            if bar_count < REQUIRED_BARS * 0.5
-            else "operator-deferred-long-repair",
-        )
-    return QualificationResult(qualified=True, bar_count=bar_count)
+def validate_runtime_inputs(session_id: str, payload: dict) -> ValidationResult:
+    if not session_id:
+        return ValidationResult(valid=False, reason="missing_session")
+    if payload.get("env") not in {"dev", "paper", "live"}:
+        return ValidationResult(valid=False, reason="invalid_environment")
+    return ValidationResult(valid=True, reason="ok")
 ```
 
-**Why this matters:** Data quality is a first-class gate, not an afterthought. Symbols that don't meet the continuity contract are blocked before optimization begins, preventing unreliable backtest results from being misread as poor strategy quality.
+**Why this matters:** Runtime validation should fail early and explicitly. Invalid session scope or payload contracts are rejected before backtest/autotrade execution begins.
 
 ### Multi-Constraint Risk Validation
 
@@ -252,8 +235,8 @@ golden-eye-terminal/
 ├── src/algo_royale/
 │   ├── backend/
 │   │   └── routers/           ← 30+ FastAPI route modules
-│   ├── optimizer/             ← Walk-forward, Nevergrad, VectorBT
-│   ├── strategy/              ← Composite strategy, regime handlers
+│   ├── strategy/momentum.py   ← Baseline momentum strategy for active runtime paths
+│   ├── strategy/              ← Portfolio strategy implementations and shared contracts
 │   ├── features/              ← Batch + Stream engines, feature registry
 │   ├── backtest/              ← Simulation engine, position state, settlement
 │   ├── trading/               ← Live execution pipeline, broker adapter
@@ -261,8 +244,8 @@ golden-eye-terminal/
 │   ├── live/                  ← Auto-trader, signal loop, market hours
 │   ├── hardening/             ← Anomaly detection, alerts, decision logging
 │   ├── services/              ← MarketData, Trades, enrichment
-│   ├── pools/                 ← Symbol lifecycle, watchlist bridge
-│   ├── remediation/           ← Blocked runtime audit/repair workflow
+│   ├── pools/                 ← Runtime symbol registries and watchlist integration
+│   ├── remediation/           ← Runtime incident review and operator tooling
 │   ├── reporting/             ← History contract, provenance, telemetry
 │   ├── clients/               ← Alpaca trading/data clients
 │   ├── db/                    ← SQLAlchemy models, repositories
@@ -288,11 +271,11 @@ Replace the commented image paths below when sanitized screenshots are available
 
 High-level operator dashboard with portfolio state, positions, and live session visibility.
 
-### Optimization Workflow
+### Session Readiness Workflow
 
-<!-- ![Optimization Workflow](./screenshots/optimization-workflow.png) -->
+<!-- ![Session Readiness Workflow](./screenshots/session-readiness-workflow.png) -->
 
-Optimization submission and results flow, including qualification status and promotion controls.
+Session-readiness evaluation flow, including input validation status and runtime decision context.
 
 ### Live Runtime Monitor
 
@@ -300,11 +283,11 @@ Optimization submission and results flow, including qualification status and pro
 
 Sanitized live trading monitor view showing streaming decisions, positions, and monitoring signals.
 
-### Remediation Workflow
+### Runtime Recovery Workflow
 
-<!-- ![Remediation Workflow](./screenshots/remediation-workflow.png) -->
+<!-- ![Runtime Recovery Workflow](./screenshots/runtime-recovery-workflow.png) -->
 
-Audit and remediation workflow for blocked symbols, repairs, and replacement readiness.
+Runtime pause/restart workflow with operator audit visibility and recovery status.
 
 ---
 

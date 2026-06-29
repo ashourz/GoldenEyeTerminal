@@ -34,11 +34,11 @@
 
   <!-- Title -->
   <rect x="200" y="6" width="460" height="32" rx="8" fill="#1e293b"/>
-  <text x="430" y="28" text-anchor="middle" style="font: bold 16px Inter, Arial, sans-serif; fill: #ffffff;">AlgoRoyale — Optimization Data Flow</text>
+  <text x="430" y="28" text-anchor="middle" style="font: bold 16px Inter, Arial, sans-serif; fill: #ffffff;">AlgoRoyale — Session Data Flow</text>
 
   <!-- Step 1: User Request -->
   <rect x="300" y="50" width="260" height="50" rx="25" fill="#2563eb" stroke="#1d4ed8" stroke-width="1.5"/>
-  <text x="430" y="72" text-anchor="middle" class="step-label">1. Operator submits optimization</text>
+  <text x="430" y="72" text-anchor="middle" class="step-label">1. Operator requests session readiness</text>
   <text x="430" y="86" text-anchor="middle" style="font: 10px Inter, Arial, sans-serif; fill: #dbeafe;">Dashboard UI or CLI</text>
 
   <!-- Arrow 1→2 -->
@@ -46,7 +46,7 @@
 
   <!-- Step 2: Auth + Validation -->
   <rect x="280" y="125" width="300" height="48" rx="8" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5"/>
-  <text x="430" y="147" text-anchor="middle" class="box-label">2. FastAPI optimize.py router</text>
+  <text x="430" y="147" text-anchor="middle" class="box-label">2. FastAPI sessions.py router</text>
   <text x="430" y="161" text-anchor="middle" class="box-detail">Firebase auth → env permissions → request validation</text>
 
   <!-- Arrow 2→3 -->
@@ -88,11 +88,11 @@
   <!-- Arrow 4→5 -->
   <line x1="430" y1="331" x2="430" y2="356" class="arrow"/>
 
-  <!-- Step 5: Walk-Forward -->
+  <!-- Step 5: Feature and signal evaluation -->
   <rect x="200" y="356" width="460" height="70" rx="8" fill="#d1fae5" stroke="#059669" stroke-width="1.5"/>
-  <text x="430" y="378" text-anchor="middle" class="box-label">5. Walk-Forward Optimization</text>
-  <text x="430" y="394" text-anchor="middle" class="box-detail">Rolling train/validation windows → BatchEngine (55+ features)</text>
-  <text x="430" y="408" text-anchor="middle" class="box-detail">→ Nevergrad hyperparameter search → VectorBT backtest scoring</text>
+  <text x="430" y="378" text-anchor="middle" class="box-label">5. Feature &amp; Signal Evaluation</text>
+  <text x="430" y="394" text-anchor="middle" class="box-detail">Batch/stream feature compute (55+ features) → strategy decision step</text>
+  <text x="430" y="408" text-anchor="middle" class="box-detail">→ risk validation → structured runtime decisions</text>
 
   <!-- Side detail boxes -->
   <rect x="20" y="360" width="150" height="42" rx="6" fill="#ecfdf5" stroke="#059669" stroke-width="0.8"/>
@@ -101,8 +101,8 @@
   <line x1="170" y1="381" x2="200" y2="381" class="arrow-branch"/>
 
   <rect x="690" y="360" width="150" height="42" rx="6" fill="#ecfdf5" stroke="#059669" stroke-width="0.8"/>
-  <text x="765" y="378" text-anchor="middle" class="box-label">VectorBT</text>
-  <text x="765" y="392" text-anchor="middle" class="box-detail">Vectorized backtest scoring</text>
+  <text x="765" y="378" text-anchor="middle" class="box-label">Live/Replay Runtime</text>
+  <text x="765" y="392" text-anchor="middle" class="box-detail">Consistent decision path</text>
   <line x1="660" y1="381" x2="690" y2="381" class="arrow-branch"/>
 
   <!-- Arrow 5→6 -->
@@ -111,7 +111,7 @@
   <!-- Step 6: Strategy + Risk -->
   <rect x="230" y="451" width="400" height="60" rx="8" fill="#d1fae5" stroke="#059669" stroke-width="1.5"/>
   <text x="430" y="473" text-anchor="middle" class="box-label">6. Strategy Evaluation + Portfolio Risk</text>
-  <text x="430" y="487" text-anchor="middle" class="box-detail">CompositeStrategy regime-gated signals</text>
+  <text x="430" y="487" text-anchor="middle" class="box-detail">PredictiveTrustMomentumPortfolio decisions</text>
   <text x="430" y="501" text-anchor="middle" class="box-detail">PortfolioRiskManager multi-constraint validation</text>
 
   <!-- Arrow 6→7 -->
@@ -127,8 +127,8 @@
 
   <!-- Step 8: Persist -->
   <rect x="200" y="609" width="460" height="60" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
-  <text x="430" y="631" text-anchor="middle" class="box-label">8. Parameter Promotion + Artifact Storage</text>
-  <text x="430" y="645" text-anchor="middle" class="box-detail">Optimized params → PostgreSQL | Full artifacts → S3</text>
+  <text x="430" y="631" text-anchor="middle" class="box-label">8. Persistence + Artifact Storage</text>
+  <text x="430" y="645" text-anchor="middle" class="box-detail">Signals/orders/trades → PostgreSQL | Artifacts → S3</text>
   <text x="430" y="659" text-anchor="middle" class="box-detail">History contract status, fetch provenance, run decisions</text>
 
   <!-- Persist targets -->
@@ -148,7 +148,7 @@
   <!-- Step 9: Response -->
   <rect x="240" y="694" width="380" height="55" rx="8" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5"/>
   <text x="430" y="716" text-anchor="middle" class="box-label">9. API Response → Dashboard</text>
-  <text x="430" y="730" text-anchor="middle" class="box-detail">Per-symbol results, confidence baselines, promotion controls</text>
+  <text x="430" y="730" text-anchor="middle" class="box-detail">Per-symbol readiness, confidence baselines, and runtime state</text>
   <text x="430" y="742" text-anchor="middle" class="box-detail">History contract status, fetch provenance, run decision outcomes</text>
 
   <!-- Legend -->

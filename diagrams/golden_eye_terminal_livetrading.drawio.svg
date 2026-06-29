@@ -60,7 +60,7 @@
   <!-- Step 3: Warmup + History Preflight -->
   <rect x="230" y="200" width="400" height="55" rx="8" fill="#d1fae5" stroke="#059669" stroke-width="1.5"/>
   <text x="430" y="222" text-anchor="middle" class="box-label">3. Warmup Cache + History Preflight</text>
-  <text x="430" y="236" text-anchor="middle" class="box-detail">Strict history contract enforced — same as optimize/backtest</text>
+  <text x="430" y="236" text-anchor="middle" class="box-detail">Strict history contract enforced — same as validation/backtest</text>
   <text x="430" y="248" text-anchor="middle" class="box-detail">Symbols failing preflight rejected before signal loop</text>
 
   <line x1="430" y1="255" x2="430" y2="277" class="arrow"/>
@@ -88,8 +88,8 @@
 
   <!-- Step 6: Regime + Strategy -->
   <rect x="230" y="424" width="400" height="55" rx="8" fill="#d1fae5" stroke="#059669" stroke-width="1.5"/>
-  <text x="430" y="446" text-anchor="middle" class="box-label">6. Regime Classification + CompositeStrategy</text>
-  <text x="430" y="460" text-anchor="middle" class="box-detail">Regime gate selects handler: TrendFollow | MeanReversion | MomentumBreakout</text>
+  <text x="430" y="446" text-anchor="middle" class="box-label">6. Portfolio Strategy Decision Step</text>
+  <text x="430" y="460" text-anchor="middle" class="box-detail">PredictiveTrustMomentumPortfolio applies trust/risk gates</text>
   <text x="430" y="472" text-anchor="middle" class="box-detail">Signal generated with confidence + sector baseline context</text>
 
   <line x1="430" y1="479" x2="430" y2="501" class="arrow"/>
