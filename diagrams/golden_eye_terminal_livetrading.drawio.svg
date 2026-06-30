@@ -34,7 +34,7 @@
 
   <!-- Title -->
   <rect x="20" y="10" width="820" height="32" rx="8" fill="#1e293b"/>
-  <text x="430" y="32" text-anchor="middle" style="font: bold 16px Inter, Arial, sans-serif; fill: #ffffff;">AlgoRoyale — Live Trading Runtime Flow</text>
+  <text x="430" y="32" text-anchor="middle" style="font: bold 16px Inter, Arial, sans-serif; fill: #ffffff;">GoldenEye Terminal — Live Trading Runtime Flow</text>
 
   <!-- Step 1: Session Start -->
   <rect x="280" y="58" width="300" height="50" rx="25" fill="#2563eb" stroke="#1d4ed8" stroke-width="1.5"/>

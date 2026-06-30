@@ -25,7 +25,7 @@
 
   <!-- Title -->
   <rect x="20" y="10" width="880" height="32" rx="8" fill="#1e293b"/>
-  <text x="460" y="32" text-anchor="middle" style="font: bold 16px Inter, Arial, sans-serif; fill: #ffffff;">AlgoRoyale — System Architecture</text>
+  <text x="460" y="32" text-anchor="middle" style="font: bold 16px Inter, Arial, sans-serif; fill: #ffffff;">GoldenEye Terminal — System Architecture</text>
 
   <!-- ═══ PRESENTATION LAYER ═══ -->
   <rect x="20" y="55" width="880" height="95" rx="8" fill="#2563eb" opacity="0.12" stroke="#2563eb" stroke-width="1.5"/>

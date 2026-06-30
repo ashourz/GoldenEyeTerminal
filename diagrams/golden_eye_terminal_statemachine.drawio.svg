@@ -31,7 +31,7 @@
 
   <!-- Title -->
   <rect x="20" y="10" width="840" height="32" rx="8" fill="#1e293b"/>
-  <text x="440" y="32" text-anchor="middle" style="font: bold 16px Inter, Arial, sans-serif; fill: #ffffff;">AlgoRoyale — Runtime Readiness State Map</text>
+  <text x="440" y="32" text-anchor="middle" style="font: bold 16px Inter, Arial, sans-serif; fill: #ffffff;">GoldenEye Terminal — Runtime Readiness State Map</text>
 
   <!-- ═══ STATES ═══ -->
 
