@@ -212,8 +212,8 @@ class PortfolioRiskManager:
     def validate_order(self, order: ProposedOrder, state: PortfolioState) -> ValidationResult:
         violations = []
 
-        if order.notional > state.max_position_notional:
-            violations.append(Violation("position_size", order.notional, state.max_position_notional))
+        if order.notional > state.max_position_size:
+            violations.append(Violation("position_size", order.notional, state.max_position_size))
 
         if state.daily_loss_pct >= state.daily_loss_limit_pct:
             violations.append(Violation("daily_loss_limit", state.daily_loss_pct, state.daily_loss_limit_pct))
